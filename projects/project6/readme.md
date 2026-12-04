@@ -90,7 +90,7 @@ This block defines where to send the notifications.
           {{ .CommonAnnotations.summary }}
           {{ .CommonAnnotations.description }}
         send_resolved: true
-        api_url: '<hook-url>'
+        api_url: '<hook_url>'
 
 Second Block:
 This block defines in which case where to send notifications. For example for below case if team, severity matches with devops, critical then it will send the notification to slack receiver which we added in above configuration if not to default receiver which is empty.
