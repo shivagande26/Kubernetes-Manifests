@@ -9,7 +9,7 @@ metadata:
 nodeGroups:
   - name: ng-1
     instanceType: t3.medium
-    desiredCapacity: 2
+    desiredCapacity: 3
     volumeSize: 30
     #    privateNetworking: true
     ssh:

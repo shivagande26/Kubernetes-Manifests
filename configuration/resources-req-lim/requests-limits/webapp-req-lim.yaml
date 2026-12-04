@@ -21,11 +21,17 @@ spec:
             - containerPort: 80
           resources:
             requests:
-              cpu: 10
-              memory: "500Mi"
+              cpu: 100m
+              memory: "10Mi"
             limits:
-              cpu: 15
-              memory: "500Gi"
+              cpu: 1
+              memory: "50Mi"
+
+
+
+
+
+
 
 
 

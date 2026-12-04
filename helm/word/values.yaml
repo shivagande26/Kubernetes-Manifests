@@ -1,0 +1,28 @@
+appDeploy:
+  imgVersion: latest
+  replicaCount: 3
+  minReplicCount: 3
+  maxReplicaCount: 10
+  cpuUtilizationPercent: 1
+
+hpa:
+  deploy: false
+
+tomDeploy:
+  imgVersion: latest
+  replicaCount: 4
+
+global:
+  replicaCount: 49
+
+dbconfig:
+  mysqluname: admin
+  mysqlendpoint: test
+  mysqltoken: token
+  color: blue
+
+mysubchart:
+  tomapp:
+    imgVersion: 10.1.24-jre21-temurin-jammy
+    containerPort: 8080
+    replicaCount: 4

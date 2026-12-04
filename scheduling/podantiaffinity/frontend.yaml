@@ -14,7 +14,7 @@ spec:
       containers:
         - name: mywebapp
           image: nginx
-  replicas: 4
+  replicas: 10
   selector:
     matchLabels:
       type: webapp

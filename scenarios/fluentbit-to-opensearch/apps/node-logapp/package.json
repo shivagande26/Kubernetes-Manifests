@@ -1,0 +1,13 @@
+{
+  "name": "node-logapp",
+  "version": "1.0.0",
+  "description": "Node.js structured logging application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "4.21.1",
+    "pino": "9.5.0"
+  }
+}

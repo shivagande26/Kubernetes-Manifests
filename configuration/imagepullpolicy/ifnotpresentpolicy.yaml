@@ -3,9 +3,10 @@ kind: Pod
 metadata:
   name: student-app-tom
 spec:
+  nodeName: ip-192-168-19-60.ec2.internal
   containers:
     - name: student-app
-      image: nginx
+      image: nginx:latest
       ports:
         - containerPort: 80
       imagePullPolicy: IfNotPresent

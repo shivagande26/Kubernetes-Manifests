@@ -36,3 +36,21 @@ spec:
       protocol: TCP
       targetPort: 27017
 #  type: NodePort
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

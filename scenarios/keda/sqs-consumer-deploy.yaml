@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sqs-consumer
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: sqs-consumer
+  template:
+    metadata:
+      labels:
+        app: sqs-consumer
+    spec:
+      serviceAccountName: app-sa
+      containers:
+        - name: consumer
+          image: amazon/aws-cli:latest
+          command:
+            - /bin/sh
+            - -c
+            - |
+              while true; do
+                echo "Polling SQS queue..."
+                MESSAGE=$(aws sqs receive-message \
+                  --queue-url $QUEUE_URL \
+                  --region $AWS_REGION \
+                  --wait-time-seconds 20 \
+                  --max-number-of-messages 1)
+              
+                if [ ! -z "$MESSAGE" ]; then
+                  RECEIPT_HANDLE=$(echo $MESSAGE | jq -r '.Messages[0].ReceiptHandle')
+                  BODY=$(echo $MESSAGE | jq -r '.Messages[0].Body')
+              
+                  if [ "$RECEIPT_HANDLE" != "null" ]; then
+                    echo "Processing message: $BODY"
+                    sleep 10  # Simulate processing time
+              
+                    aws sqs delete-message \
+                      --queue-url $QUEUE_URL \
+                      --region $AWS_REGION \
+                      --receipt-handle $RECEIPT_HANDLE
+                    echo "Message deleted"
+                  fi
+                fi
+              done
+          env:
+            - name: QUEUE_URL
+              value: "https://sqs.us-east-1.amazonaws.com/486560520937/test"
+            - name: AWS_REGION
+              value: "us-east-1"

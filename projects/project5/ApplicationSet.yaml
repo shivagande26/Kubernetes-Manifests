@@ -27,3 +27,30 @@ spec:
         automated:
           prune: true # Automatically delete resources not in Git repo
           selfHeal: true # Automatically fix discrepancies
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -24,8 +24,36 @@ Adding cluster to argocd
 argocd cluster add <cluster_context> --name <cluster_name>
 argocd cluster add cloud_user@uat-test.us-east-1.eksctl.io --name uat-test
 
+argocd cluster add  cloud_user@staging.us-east-1.eksctl.io --name staging
+argocd cluster add  cloud_user@production.us-east-1.eksctl.io --name production
+
 To list clusters of argocd
 --------------------------
 argocd cluster list
 
 In Kubernetes and GitOps, prune means "delete any resource in the live cluster that no longer exists in your Git repository."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

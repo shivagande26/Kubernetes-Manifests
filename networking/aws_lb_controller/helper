@@ -1,0 +1,36 @@
+Step - 1 Register cluster as OIDC identity provider
+eksctl utils associate-iam-oidc-provider --region=us-east-1 --cluster=development --approve
+
+Step - 2 Create IAM policy.
+aws iam create-policy \
+    --policy-name AWSLoadBalancerControllerIAMPolicy \
+    --policy-document file://policy.json
+
+Step - 3 Create IAM service account.
+eksctl create iamserviceaccount \
+    --cluster=development \
+    --namespace=kube-system \
+    --name=aws-load-balancer-controller \
+    --attach-policy-arn=arn:aws:iam::891377010440:policy/AWSLoadBalancerControllerIAMPolicy \
+    --override-existing-serviceaccounts \
+    --region us-east-1 \
+    --approve
+
+Step - 4 Add helm repo and install aws_lb_controller helm chart.
+helm repo add eks https://aws.github.io/eks-charts
+helm repo update eks
+helm install aws-load-balancer-controller eks/aws-load-balancer-controller \
+  -n kube-system \
+  --set clusterName=development \
+  --set serviceAccount.create=false \
+  --set serviceAccount.name=aws-load-balancer-controller \
+  --version 1.14.0 \
+  --set region=us-east-1 \
+  --set vpcId=vpc-0b3e98748a39b59e6
+
+Note - Helm chart is located here - https://github.com/aws/eks-charts/tree/master/stable/aws-load-balancer-controller
+
+alb.ingress.kubernetes.io/group.name is used to group the ingress objects.
+(If you have 10 microservices and create a separate ingress file for each, AWS will deploy 10 ALBs, costing you hundreds of dollars per month just for load balancing infrastructure)
+
+we are using grouping here because each micro service will be having different healthcheck endpoint. If we maintain single ingress file for all microservices, all microservices target groups will be configured with same healthcheck endpoint configured at annotation level.

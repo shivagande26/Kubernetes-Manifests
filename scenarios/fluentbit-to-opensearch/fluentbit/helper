@@ -1,0 +1,17 @@
+eksctl utils associate-iam-oidc-provider --cluster development --region us-east-1 --approve
+
+aws iam create-policy --policy-name FluentBitFirehosePolicy --policy-document file://azn-data-firehose-policy.json
+
+Copy the policy arn from output
+arn:aws:iam::632773076885:policy/FluentBitFirehosePolicy
+
+Create role
+aws iam create-role --role-name EKSFluentBitFirehoseRole --assume-role-policy-document file://trust-policy.json
+
+Copy role arn from output
+arn:aws:iam::632773076885:role/EKSFluentBitFirehoseRole
+
+Attach the policy to role
+aws iam attach-role-policy --role-name EKSFluentBitFirehoseRole --policy-arn arn:aws:iam::632773076885:policy/FluentBitFirehosePolicy
+
+Use role ARN in serviceaccount manifest file

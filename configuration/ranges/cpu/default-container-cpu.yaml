@@ -6,7 +6,7 @@ metadata:
 spec:
   limits:
     - default:
-        cpu: 500m
+        cpu: 750m
       defaultRequest:
         cpu: 500m
       max:

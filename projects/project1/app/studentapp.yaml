@@ -3,7 +3,6 @@ kind: Deployment
 metadata:
   labels:
     app: student-app
-
   name: student-store
 spec:
   replicas: 1

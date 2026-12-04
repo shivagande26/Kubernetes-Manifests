@@ -32,3 +32,15 @@ spec:
   selector:
     matchLabels:
       type: database
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,7 @@
+Cluster IAM Role
+----------------
+Cluster IAM role is used to give access to control plane access to other AWS services.
+
+Node IAM Role
+-------------
+Node IAM role is used to give access to node group access to other AWS services.

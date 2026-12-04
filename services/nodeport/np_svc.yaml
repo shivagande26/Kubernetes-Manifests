@@ -32,3 +32,15 @@ spec:
       nodePort: 32000  # 30000 - 32767
   selector:
     type: webapp
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,16 @@
+appDeploy:
+  imgVersion: stable-perl
+  replicaCount: 5
+  minReplicCount: 3
+  maxReplicaCount: 10
+  cpuUtilizationPercent: 1
+
+hpa:
+  deploy: true
+
+tomDeploy:
+  imgVersion: latest
+  replicaCount: 4
+
+global:
+  replicaCount: 4

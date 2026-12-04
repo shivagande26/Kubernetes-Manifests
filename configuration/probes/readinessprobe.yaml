@@ -22,7 +22,7 @@ spec:
             - containerPort: 80
           readinessProbe:
             httpGet:
-              path: /demo
+              path: /test
               port: 80
             initialDelaySeconds: 3
             periodSeconds: 3

@@ -1,0 +1,92 @@
+AWS OpenSearch Access
+---------------------
+There are two layers of access control for AWS OpenSearch
+1) AWS IAM Access Policy(Domain Level) - Controls who can reach the opensearch domain.
+2) Fine-Grained Access Control(FGAC) (inside opensearch) - Controls what actions sources can perform on indices.
+
+Actions to Perform on the OpenSearch Side
+-----------------------------------------
+Create Role for Fine-Grained Access Control
+-------------------------------------------
+1) Create a custom role like below(Like AWS IAM policies to give custom permissions to users).
+   - Click =, Under Management, Click on Security -> Roles -> Create role.
+   - Give name, Under Cluster permissions select cluster_composite_ops, cluster_monitor.
+   - Under Index permissions, Select index pattern "logs-*". Under index permissions select crud, create_index, indices:data/write/bulk*, indices:admin/mapping/put, indices:admin/create.
+   - Then click Create.
+
+2) Map a IAM role attached to data firehose to FGAC role created above.
+   - Search for the role created and click.
+   - Click on Mapped users -> Manage mapping.
+   - Under Backend roles, Provide the AWS firehose role arn/Click "Add another backend role" and provide role of firehose.
+   - Click Map.
+
+Create Index Template
+---------------------
+1) Go to the Dev Tolls under management.
+2) Execute below.
+PUT _index_template/logs-template
+{
+  "index_patterns": ["logs-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 1
+    },
+    "mappings": {
+      "properties": {
+        "@timestamp":   { "type": "date" },
+        "app":          { "type": "keyword" },
+        "environment":  { "type": "keyword" },
+        "service":      { "type": "keyword" },
+        "level":        { "type": "keyword" },
+        "message":      { "type": "text" },
+        "stream":       { "type": "keyword" },
+        "http_method":  { "type": "keyword" },
+        "http_path":    { "type": "keyword" },
+        "request_id":   { "type": "keyword" },
+        "kubernetes": {
+          "properties": {
+            "namespace": { "type": "keyword" },
+            "pod":       { "type": "keyword" },
+            "container": { "type": "keyword" },
+            "node":      { "type": "keyword" },
+            "labels":    { "type": "object" }
+          }
+        }
+      }
+    }
+  }
+}
+
+Without a template, OpenSearch will:
+- Auto-detect field types (often incorrectly — e.g., timestamps as strings)
+- Create unoptimized mappings
+- Cause data type conflicts between indices
+
+Create ISM(Index State Management) Policy For Index Lifecycle
+-------------------------------------------------------------
+- Execute below from DevTools.
+PUT _plugins/_ism/policies/logs-retention
+{
+  "policy": {
+    "description": "Delete logs after 30 days",
+    "default_state": "hot",
+    "states": [
+      {
+        "name": "hot",
+        "actions": [],
+        "transitions": [
+          { "state_name": "delete", "conditions": { "min_index_age": "30d" } }
+        ]
+      },
+      {
+        "name": "delete",
+        "actions": [{ "delete": {} }],
+        "transitions": []
+      }
+    ],
+    "ism_template": [
+      { "index_patterns": ["logs-*"], "priority": 100 }
+    ]
+  }
+}

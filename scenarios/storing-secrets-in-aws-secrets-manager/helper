@@ -38,10 +38,10 @@ POLICY_ARN=$(aws iam create-policy \
 
 
 - Create the IAM OIDC provider for the cluster.
-eksctl utils associate-iam-oidc-provider --region=us-east-1 --cluster=uat-dev --approve
+eksctl utils associate-iam-oidc-provider --region=us-east-1 --cluster=development --approve
 
 - Create a service account used by the pod and associate a IAM policy with that service account.
-eksctl create iamserviceaccount --name mysql-creds-sa --region=us-east-1 --cluster uat-test --attach-policy-arn arn:aws:iam::989367328179:policy/secret-manager-access --approve --override-existing-serviceaccounts
+eksctl create iamserviceaccount --name mysql-creds-sa --region=us-east-1 --cluster development --attach-policy-arn arn:aws:iam::575107162589:policy/secret-manager-access --approve --override-existing-serviceaccounts
 
 - Install secret provider class.
 kubectl apply -f secretProvider.yaml

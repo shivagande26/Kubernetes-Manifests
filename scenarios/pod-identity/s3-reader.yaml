@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: s3-reader-pod
+spec:
+  restartPolicy: Never
+  serviceAccountName: s3-reader
+  containers:
+    - name: webapp
+      image: amazon/aws-cli:latest
+      command: ["aws", "s3", "ls"]

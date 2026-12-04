@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-public-ingress
+  namespace: default
+  annotations:
+    alb.ingress.kubernetes.io/group.name: my-shared-company-alb
+
+    # Specifies that the AWS Load Balancer Controller should handle this resource
+    kubernetes.io/ingress.class: alb
+
+    alb.ingress.kubernetes.io/healthcheck-path: /
+
+    # Instructs the controller to look for public subnets (tagged with kubernetes.io/role/elb)
+    alb.ingress.kubernetes.io/scheme: internet-facing
+
+    # Optional: Use IP mode if targeting Pods directly (required for Fargate)
+    alb.ingress.kubernetes.io/target-type: ip
+spec:
+  ingressClassName: alb # Recommended approach for modern K8s versions
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mysv-cip
+                port:
+                  number: 8081

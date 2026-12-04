@@ -1,0 +1,12 @@
+{
+  "invocationId": "test-invocation-id",
+  "deliveryStreamArn": "arn:aws:firehose:us-east-1:123456789012:deliverystream/K8s-To-S3",
+  "region": "us-east-1",
+  "records": [
+    {
+      "recordId": "record-001",
+      "approximateArrivalTimestamp": 1763112988790,
+      "data": "eyJ0aW1lIjoiMjAyNi0xMS0xNFQwOTozNjoyOC43OTAzOTM2MzdaIiwic3RyZWFtIjoic3Rkb3V0IiwibG9ndGFnIjoiRiIsImxvZyI6IntcInRpbWVzdGFtcFwiOiBcIjIwMjYtMTEtMTRUMDk6MzY6MjguNzkwMDU3NTg4WlwiLCBcImxldmVsXCI6IFwiSU5GT1wiLCBcImxvZ2dlclwiOiBcImNvbS5sb2cubG9nZGVtby5sb2dhcHAuRGVtb0NvbnRyb2xsZXJcIiwgXCJtZXNzYWdlXCI6IFwiSGVhbHRoIGNoZWNrIHN1Y2NlZWRlZFwiLCBcInJlcXVlc3RfaWRcIjogXCJ0ZXN0LXJlcXVlc3QtaWRcIiwgXCJzZXJ2aWNlXCI6IFwibG9nYXBwXCIsIFwiZW52aXJvbm1lbnRcIjogXCJ1bmtub3duXCJ9IiwidGltZXN0YW1wIjoiMjAyNi0xMS0xNFQwOTozNjoyOC43OTAwNTc1ODhaIiwibGV2ZWwiOiJJTkZPIiwibG9nZ2VyIjoiY29tLmxvZy5sb2dkZW1vLmxvZ2FwcC5EZW1vQ29udHJvbGxlciIsIm1lc3NhZ2UiOiJIZWFsdGggY2hlY2sgc3VjY2VlZGVkIiwicmVxdWVzdF9pZCI6InRlc3QtcmVxdWVzdC1pZCIsInNlcnZpY2UiOiJsb2dhcHAiLCJlbnZpcm9ubWVudCI6InVua25vd24iLCJrdWJlcm5ldGVzIjp7Im5hbWVzcGFjZV9uYW1lIjoiZGVmYXVsdCIsInBvZF9uYW1lIjoibG9nYXBwLWphdmEtdGVzdCIsImNvbnRhaW5lcl9uYW1lIjoibG9nYXBwLWphdmEiLCJob3N0IjoiaXAtMTkyLTE2OC0yMC0xOTEuZWMyLmludGVybmFsIiwibGFiZWxzIjp7ImFwcC5rdWJlcm5ldGVzLmlvL25hbWUiOiJsb2dhcHAtamF2YS1hcHAiLCJlbnZpcm9ubWVudCI6InByb2R1Y3Rpb24ifX19Cg=="
+    }
+  ]
+}

@@ -10,7 +10,7 @@ spec:
   csi:
     driver: ebs.csi.aws.com
     fsType: ext4
-    volumeHandle: vol-0bc54b28352511669
+    volumeHandle: vol-0e98eb03a9020a231
   nodeAffinity:
     required:
       nodeSelectorTerms:

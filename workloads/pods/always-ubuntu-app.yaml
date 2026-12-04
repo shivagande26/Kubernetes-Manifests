@@ -3,10 +3,10 @@ kind: Pod
 metadata:
   name: static-webapp
   labels:
-    type: frontend
+    type: webapp
 spec:
   containers:
     - name: app
-#      image: nginx:latest
-      image: busybox
-      command: ["sh", "-c", "sleep 10"]
+      image: nginx:latest
+#      image: busybox
+#      command: ["sh", "-c", "slleopeep 10"]

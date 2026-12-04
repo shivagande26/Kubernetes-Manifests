@@ -15,7 +15,7 @@ spec:
         - name: mywebapp
           image: nginx:latest
       nodeSelector:
-        type: app
+        type: webapp
   replicas: 10
   selector:
     matchLabels:

@@ -58,7 +58,7 @@ spec:
   initContainers:
     - name: app
       image: busybox:latest
-      command: ['sh', '-c', 'nslookup ggooooogle.com']
+      command: ['sh', '-c', 'nslookup google.com']
   containers:
     - name: main-app
       image: nginx:latest

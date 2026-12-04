@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowFluentBitServiceAccount",
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::632773076885:oidc-provider/oidc.eks.us-east-1.amazonaws.com/id/0DB006E3470474489495E49468D750D9"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "oidc.eks.us-east-1.amazonaws.com/id/0DB006E3470474489495E49468D750D9:aud": "sts.amazonaws.com",
+          "oidc.eks.us-east-1.amazonaws.com/id/0DB006E3470474489495E49468D750D9:sub": "system:serviceaccount:logging:fluent-bit"
+        }
+      }
+    }
+  ]
+}

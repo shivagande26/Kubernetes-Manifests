@@ -1,0 +1,84 @@
+Create a policy
+aws iam create-policy \
+    --policy-name external-secrets-policy \
+    --policy-document file://policy.json
+
+export POLICY_ARN=$(aws iam list-policies --query "Policies[?PolicyName=='external-secrets-policy'].Arn" --output text)
+
+Create a role with trust policy
+aws iam create-role \
+    --role-name  external-secrets-role \
+    --assume-role-policy-document file://trust-policy.json
+
+Associate policy with a role
+aws iam attach-role-policy \
+    --role-name external-secrets-role \
+    --policy-arn $POLICY_ARN
+
+Get role ARN
+export ROLE_ARN=$(aws iam get-role --role-name external-secrets-role --query "Role.Arn" --output text)
+
+Install addon
+eksctl create addon \
+  --cluster development \
+  --name eks-pod-identity-agent \
+  --region us-east-1
+
+Create a ns
+kubectl create ns external-secrets
+
+Create a sa
+kubectl create sa external-secrets-sa -n external-secrets
+
+Assign a role to sa
+eksctl create podidentityassociation \
+    --cluster $Cluster-Name \
+    --namespace external-secrets \
+    --service-account-name external-secrets-sa \
+    --role-arn $ROLE_ARN
+
+Add helm repo
+helm repo add external-secrets https://charts.external-secrets.io
+
+Export default values to values.yaml file
+helm show values external-secrets/external-secrets > values.yaml
+
+Open the values.yaml file set the create a service account to false because we have already created it and specify the name of the service account as shown below
+```
+serviceAccount:
+  # -- Specifies whether a service account should be created.
+  create: false
+  # -- Automounts the service account token in all containers of the pod
+  automount: true
+  # -- Annotations to add to the service account.
+  annotations: {}
+  # -- Extra Labels to add to the service account.
+  extraLabels: {}
+  # -- The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template.
+  name: "external-secrets-sa"
+```
+
+Install external secrets operator
+helm install external-secrets external-secrets/external-secrets \
+  --namespace external-secrets \
+  --set installCRDs=true \
+  -f values.yaml
+
+Verify the pods of external secrets operator
+kubectl get po -n external-secrets
+
+Create secretstore
+kubectl apply -f secretstore.yaml
+
+Verify if the secretstore object is deployed
+kubectl get secretstore
+
+Create an external secret
+kubectl apply -f externalsecret.yaml
+
+Check the secret created
+kubectl get secret aws-secret
+
+Deploy deployment which uses secret
+kubectl apply -f deploy.yaml

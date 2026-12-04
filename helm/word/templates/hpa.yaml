@@ -1,0 +1,16 @@
+{{- if .Values.hpa.deploy }}
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: myapp
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: myappone
+  {{- with .Values.appDeploy }}
+  minReplicas: {{ .minReplicCount }}
+  maxReplicas: {{ .maxReplicaCount }}
+  targetCPUUtilizationPercentage: {{ .cpuUtilizationPercent }}
+  {{- end }}
+{{- end }}

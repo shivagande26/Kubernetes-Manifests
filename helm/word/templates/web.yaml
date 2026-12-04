@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tomapp-{{ .Chart.Name }}-{{ .Release.Name }}
+  labels:
+    tier: api
+{{- include ".deploy.labels" . | indent 4 }}
+spec:
+  template:
+    metadata:
+      name: tom
+      labels:
+        type: tom
+    spec:
+      containers:
+        - name: tom
+          {{- with .Values.tomDeploy }}
+          image: tomcat:{{ .imgVersion }}
+  replicas: {{ .replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels:
+      type: tom

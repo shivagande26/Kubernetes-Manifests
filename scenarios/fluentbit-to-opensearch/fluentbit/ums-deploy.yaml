@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-management
+  namespace: production
+  labels:
+    app.kubernetes.io/name: user-management-app
+    app.kubernetes.io/instance: user-management-production
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/part-of: ecommerce-platform
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: user-management-app
+      app.kubernetes.io/instance: user-management-production
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: user-management-app
+        app.kubernetes.io/instance: user-management-production
+        app.kubernetes.io/component: backend
+        app.kubernetes.io/part-of: ecommerce-platform
+        app.kubernetes.io/version: "1.4.2"
+        environment: production
+    spec:
+      containers:
+        - name: user-management
+          image: nginx:latest
+          ports:
+            - containerPort: 8080

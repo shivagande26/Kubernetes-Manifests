@@ -1,0 +1,4 @@
+apt install curl
+curl -I -H "Host: www.google.com" http://mysv-en.default.svc.cluster.local
+curl -H "Host: www.google.com" http://mysv-en.default.svc.cluster.local
+kubectl run test --image=ubuntu --restart=Never -it -- /bin/sh

@@ -5,7 +5,7 @@ metadata:
   namespace: kube-system
 data:
   mapUsers: |
-    - userarn: arn:aws:iam::161242379999:user/jack
-      username: jack
+    - userarn: arn:aws:iam::837801696903:user/cloud_devloper
+      username: cloud_devloper
       groups:
       - developer

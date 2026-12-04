@@ -1,0 +1,81 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: dev-cluster
+  region: ap-south-1
+  # Use a Kubernetes version supported in your AWS Region.
+  version: "1.35"
+
+vpc:
+  id: vpc-0d2236d615a7cae6c
+
+  # Existing private subnets in different Availability Zones
+  subnets:
+    private:
+      ap-south-1a:
+        id: subnet-0cc763ff788d53a23
+      ap-south-1b:
+        id: subnet-080ea107208392cd5
+      ap-south-1c:
+        id: subnet-06223100332599178
+
+  clusterEndpoints:
+    privateAccess: true
+    publicAccess: true
+  manageSharedNodeSecurityGroupRules: true
+
+iam:
+  withOIDC: true
+
+managedNodeGroups:
+  - name: dev-cluster-ng
+    amiFamily: AmazonLinux2023
+
+    instanceType: t3.medium
+    minSize: 2
+    desiredCapacity: 3
+    maxSize: 3
+
+    volumeSize: 30
+    volumeType: gp3
+    volumeEncrypted: true
+
+    privateNetworking: true
+
+    labels:
+      role: worker
+      environment: development
+
+    tags:
+      Name: dev-cluster-ng
+      Environment: development
+      ManagedBy: eksctl
+
+    iam:
+      withAddonPolicies:
+        imageBuilder: true
+        autoScaler: true
+        cloudWatch: true
+
+cloudWatch:
+  clusterLogging:
+    enableTypes:
+      - api
+      - audit
+      - authenticator
+      - controllerManager
+      - scheduler
+
+addons:
+  - name: vpc-cni
+    version: latest
+    resolveConflicts: overwrite
+
+  - name: coredns
+    version: latest
+    resolveConflicts: overwrite
+
+  - name: kube-proxy
+    version: latest
+    resolveConflicts: overwrite

@@ -1,0 +1,60 @@
+Log that will be sent by fluentbit to amazon data firehose to s3 or opensearch without lambda.
+-------------------------------------------------------------------------------------------------------------
+{
+  "time": "2026-11-14T10:04:26.617962511Z",
+  "stream": "stdout",
+  "logtag": "F",
+  "log": "{\"timestamp\":\"2026-11-14T10:04:26.617658749Z\",\"level\":\"INFO\",\"logger\":\"com.log.logdemo.logapp.DemoController\",\"message\":\"Health check succeeded\",\"request_id\":\"dd93d9ce-7ade-4dac-b1cc-d1a3f658cb63\",\"service\":\"logapp\",\"environment\":\"unknown\"}",
+  "timestamp": "2026-11-14T10:04:26.617658749Z",
+  "level": "INFO",
+  "logger": "com.log.logdemo.logapp.DemoController",
+  "message": "Health check succeeded",
+  "request_id": "dd93d9ce-7ade-4dac-b1cc-d1a3f658cb63",
+  "service": "logapp",
+  "environment": "unknown",
+  "kubernetes": {
+    "pod_name": "logapp-java-75ccd648fb-wvz5z",
+    "namespace_name": "default",
+    "pod_id": "2bbfd536-90b6-49fa-b4b4-da6b4a89cd7f",
+    "labels": {
+      "app.kubernetes.io/instance": "logapp-java-production",
+      "app.kubernetes.io/name": "logapp-java-app",
+      "environment": "production",
+      "pod-template-hash": "75ccd648fb"
+    },
+    "host": "ip-192-168-20-191.ec2.internal",
+    "pod_ip": "192.168.17.75",
+    "container_name": "logapp-java",
+    "docker_id": "83723ecf094e607577dd673accca0a4cc0c44976d7f1bcb5a43cfdf558f9a0da",
+    "container_hash": "docker.io/8072388539/logapp-java@sha256:9d04f692fd604919aef4ddbc4bbd84c01935c1b2747a83463c9a0a40955c5d16",
+    "container_image": "docker.io/8072388539/logapp-java:v1"
+  }
+}
+
+If Lambda integrated in middle.
+-------------------------------
+{
+  "@timestamp": "2026-11-14T10:04:28.789370211Z",
+  "app": "logapp-java-app",
+  "environment": "production",
+  "service": "logapp",
+  "level": "INFO",
+  "message": "Health check succeeded",
+  "stream": "stdout",
+  "kubernetes": {
+    "namespace": "default",
+    "pod": "logapp-java-75ccd648fb-wvz5z",
+    "container": "logapp-java",
+    "node": "ip-192-168-20-191.ec2.internal",
+    "labels": {
+      "app.kubernetes.io/instance": "logapp-java-production",
+      "app.kubernetes.io/name": "logapp-java-app",
+      "environment": "production"
+    }
+  },
+  "logger": "com.log.logdemo.logapp.DemoController",
+  "request_id": "d23a93b0-0d07-4a02-a96e-8cbbfaf07d15"
+}
+
+
+

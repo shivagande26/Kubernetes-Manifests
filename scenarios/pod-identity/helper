@@ -1,0 +1,36 @@
+Install Pod-Identity Addon
+---------------------------
+aws eks create-addon --cluster-name=development --addon-name=eks-pod-identity-agent --region=us-east-1
+
+Check Pod Identity Pods
+-----------------------
+kubectl get pods -n kube-system
+
+Create IAM Policy
+-----------------
+aws iam create-policy --policy-name eks-s3-reader-policy --policy-document file://s3-reader-policy.json
+
+Get Policy ARN
+--------------
+arn:aws:iam::486560520937:policy/eks-s3-reader-policy
+
+Create IAM Role
+---------------
+aws iam create-role --role-name=eks-s3-reader-role --assume-role-policy-document file://pod-identity-trust-policy.json
+
+Copy The Role ARN
+-----------------
+arn:aws:iam::486560520937:role/eks-s3-reader-role
+
+Attach A Policy To A Role
+-------------------------
+aws iam attach-role-policy --role-name=eks-s3-reader-role --policy-arn=arn:aws:iam::486560520937:policy/eks-s3-reader-policy
+
+Create Pod Identity Association
+-------------------------------
+aws eks create-pod-identity-association --cluster-name=development --role-arn=arn:aws:iam::486560520937:role/eks-s3-reader-role --service-account=s3-reader --region=us-east-1 --namespace=default
+
+List Pod Identity Associations
+------------------------------
+aws eks list-pod-identity-associations --cluster-name=development --region=us-east-1
+

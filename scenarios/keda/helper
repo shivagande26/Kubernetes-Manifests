@@ -1,0 +1,113 @@
+Install Pod Identity Add On
+---------------------------
+aws eks create-addon --cluster-name=development --addon-name=eks-pod-identity-agent --region=us-east-1
+
+Check Pod Identity Pods
+-----------------------
+kubectl get pods -n kube-system
+
+Create IAM Policy
+-----------------
+aws iam create-policy --policy-name KedaSQSPolicy --policy-document file://sqs-policy.json
+Note : Update the policy with sqs queue name, account id etc.
+
+Policy ARN
+----------
+arn:aws:iam::486560520937:policy/KedaSQSPolicy
+
+Create IAM Role
+---------------
+aws iam create-role --role-name KedaOperatorRole --assume-role-policy-document file://pod-identity-trust-policy.json
+
+Role ARN
+--------
+arn:aws:iam::486560520937:role/KedaOperatorRole
+
+Attach IAM Policy To Role
+-------------------------
+aws iam attach-role-policy --role-name KedaOperatorRole --policy-arn arn:aws:iam::486560520937:policy/KedaSQSPolicy
+
+Add KEDA Helm Repo To loCAL helm Repos
+--------------------------------------
+helm repo add kedacore https://kedacore.github.io/charts
+
+Install KEDA To Kubernetes Cluster
+----------------------------------
+kubectl create namespace keda
+helm install keda kedacore/keda --namespace keda --set podIdentity.aws.irsa.enabled=false
+
+Associate IAM Role With KEDA Service Account
+--------------------------------------------
+aws eks create-pod-identity-association \
+  --cluster-name development \
+  --namespace keda \
+  --service-account keda-operator \
+  --role-arn arn:aws:iam::486560520937:role/KedaOperatorRole
+
+Rollout KEDA Operator Pods
+--------------------------
+kubectl rollout restart deployment keda-operator -n keda
+
+Create SQS Policy For Apps
+--------------------------
+aws iam create-policy \
+  --policy-name MyAppSQSPolicy \
+  --policy-document file://sqs-policy-app.json
+
+Policy ARN
+----------
+arn:aws:iam::486560520937:policy/MyAppSQSPolicy
+
+Create An IAM Role For App Pods
+-------------------------------
+aws iam create-role \
+  --role-name MyAppSQSRole \
+  --assume-role-policy-document file://pod-identity-trust-policy.json
+
+Role ARN
+--------
+arn:aws:iam::486560520937:role/MyAppSQSRole
+
+Attach Policy To Role
+---------------------
+aws iam attach-role-policy \
+  --role-name MyAppSQSRole \
+  --policy-arn arn:aws:iam::486560520937:policy/MyAppSQSPolicy
+
+Deploy SA
+---------
+kubectl apply -f app-sa.yaml
+
+Associate IAM Role To App ServiceAccount
+----------------------------------------
+aws eks create-pod-identity-association \
+  --cluster-name development \
+  --namespace default \
+  --service-account app-sa \
+  --role-arn arn:aws:iam::486560520937:role/MyAppSQSRole
+
+Deploy Deployment
+-----------------
+kubectl apply -f sqs-consumer-deploy.yaml
+
+Deploy ScaledObject
+-------------------
+kubectl apply -f scaled-object.yaml
+
+Scaling Formula
+---------------
+desiredReplicas = ceil(currentMetricValue / targetMetricValue)
+For SQS queue : desiredReplicas = ceil(messagesInQueue / queueLength)
+
+Lets say
+queueLength: "5"      # Target: 5 messages per pod
+maxReplicaCount: 10   # Maximum pods
+minReplicaCount: 0    # Minimum pods
+
+Messages in Queue	    Calculation	       Desired Pods
+20 messages	            ceil(20/5) = 4	      4 pods
+50 messages	            ceil(50/5) = 10	      10 pods (capped by maxReplicaCount)
+100 messages	        ceil(100/5) = 20	  10 pods (capped by maxReplicaCount)
+7 messages	            ceil(7/5) = 2	      2 pods
+3 messages	            ceil(3/5) = 1	      1 pod
+0 messages	            0	                  0 pods (scales to zero)
